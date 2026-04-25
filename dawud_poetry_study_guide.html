@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dawud's Poetry Study Guide — Raffles Institution</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0a06;
+    --parchment: #f4ede0;
+    --parchment-dark: #e8dbc8;
+    --gold: #b8860b;
+    --gold-light: #d4a93a;
+    --gold-pale: #f0d89a;
+    --crimson: #6b1a1a;
+    --forest: #1a3a2a;
+    --midnight: #0a0d1a;
+    --quill: #2c1810;
+    --aged: #7a6a55;
+    --shadow: rgba(13,10,6,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--midnight);
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32' viewBox='0 0 24 32'%3E%3Cpath d='M20 0 L24 4 L8 20 L4 20 L0 24 L4 28 L8 24 L8 20' fill='%23b8860b' stroke='%230d0a06' stroke-width='0.5'/%3E%3C/svg%3E"), auto;
+  }
+
+  /* ── CANVAS for floating particles ── */
+  #particles-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    opacity: 0.35;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 100%, #1a0d00 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 0%, #0f1a0a 0%, transparent 60%),
+      #080b14;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .hero-quill {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    animation: floatQuill 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(184,134,11,0.6));
+    display: block;
+  }
+
+  @keyframes floatQuill {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-16px) rotate(5deg); }
+  }
+
+  .hero-institution {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 0.3s;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--parchment);
+    text-shadow: 0 2px 40px rgba(184,134,11,0.3), 0 0 80px rgba(184,134,11,0.1);
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 0.6s;
+    position: relative;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--parchment-dark);
+    opacity: 0;
+    margin-top: 1.2rem;
+    animation: fadeInUp 1s ease forwards 0.9s;
+  }
+
+  .hero-byline {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--aged);
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 1.2s;
+  }
+
+  .hero-divider {
+    width: 320px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 1.5s;
+    position: relative;
+  }
+
+  .hero-divider::before, .hero-divider::after {
+    content: '◆';
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 0.6rem;
+  }
+  .hero-divider::before { left: -8px; }
+  .hero-divider::after { right: -8px; }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeInUp 1s ease forwards 2s;
+    color: var(--aged);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MAIN WRAPPER ── */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* ── SECTION STYLING ── */
+  .chapter {
+    margin-bottom: 8rem;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .chapter.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  .chapter-header {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(184,134,11,0.25);
+    position: relative;
+  }
+
+  .chapter-header::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 0;
+    height: 1px; width: 0;
+    background: var(--gold);
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+  }
+
+  .chapter.visible .chapter-header::after { width: 100%; }
+
+  .chapter-num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    opacity: 0.7;
+  }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--parchment);
+    line-height: 1.2;
+  }
+
+  .chapter-title span {
+    color: var(--gold-light);
+  }
+
+  /* ── TABLES ── */
+  .card {
+    background: linear-gradient(135deg, rgba(244,237,224,0.06) 0%, rgba(244,237,224,0.02) 100%);
+    border: 1px solid rgba(184,134,11,0.2);
+    border-radius: 4px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    border-color: rgba(184,134,11,0.5);
+    box-shadow: 0 0 40px rgba(184,134,11,0.08);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, var(--gold), var(--crimson));
+  }
+
+  .card-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .ink-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+  }
+
+  .ink-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid rgba(184,134,11,0.4);
+    text-align: left;
+    background: rgba(184,134,11,0.05);
+  }
+
+  .ink-table td {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(244,237,224,0.05);
+    color: var(--parchment-dark);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .ink-table tr:hover td {
+    background: rgba(184,134,11,0.04);
+  }
+
+  .ink-table tr:last-child td { border-bottom: none; }
+
+  /* ── TIME TABLE ── */
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: 0;
+  }
+
+  .tg-cell {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(244,237,224,0.06);
+    color: var(--parchment-dark);
+    font-size: 0.95rem;
+  }
+
+  .tg-head {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    background: rgba(184,134,11,0.07);
+    padding: 0.8rem 1.2rem;
+  }
+
+  .tg-time {
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* ── TECHNIQUE CARDS ── */
+  .technique-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .technique-card {
+    background: linear-gradient(145deg, rgba(184,134,11,0.06), rgba(184,134,11,0.02));
+    border: 1px solid rgba(184,134,11,0.2);
+    border-radius: 3px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .technique-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(184,134,11,0.1);
+  }
+
+  .technique-card::after {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at top right, rgba(184,134,11,0.12), transparent 70%);
+  }
+
+  .tc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .tc-def {
+    font-size: 0.9rem;
+    color: var(--aged);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+
+  .tc-tip {
+    font-size: 0.9rem;
+    color: var(--parchment-dark);
+    line-height: 1.6;
+  }
+
+  /* ── FRAMEWORK STEPS ── */
+  .framework {
+    display: flex; flex-direction: column; gap: 0;
+    margin: 2rem 0;
+    position: relative;
+  }
+
+  .framework::before {
+    content: '';
+    position: absolute; left: 28px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), var(--crimson), transparent);
+  }
+
+  .fw-step {
+    display: flex; align-items: flex-start; gap: 1.5rem;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    position: relative;
+    opacity: 0; transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .chapter.visible .fw-step { opacity: 1; transform: translateX(0); }
+  .chapter.visible .fw-step:nth-child(1) { transition-delay: 0.1s; }
+  .chapter.visible .fw-step:nth-child(2) { transition-delay: 0.2s; }
+  .chapter.visible .fw-step:nth-child(3) { transition-delay: 0.3s; }
+  .chapter.visible .fw-step:nth-child(4) { transition-delay: 0.4s; }
+  .chapter.visible .fw-step:nth-child(5) { transition-delay: 0.5s; }
+
+  .fw-dot {
+    width: 56px; height: 56px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--midnight);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+    position: relative; z-index: 1;
+    box-shadow: 0 0 20px rgba(184,134,11,0.3);
+  }
+
+  .fw-content { flex: 1; padding-top: 0.8rem; }
+
+  .fw-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--parchment);
+    margin-bottom: 0.3rem;
+  }
+
+  .fw-desc {
+    font-size: 0.95rem;
+    color: var(--aged);
+    font-style: italic;
+  }
+
+  /* ── THEME CARDS ── */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .theme-card {
+    background: linear-gradient(160deg, rgba(107,26,26,0.1), rgba(26,58,42,0.1), rgba(13,10,6,0.8));
+    border: 1px solid rgba(184,134,11,0.25);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+
+  .theme-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(184,134,11,0.12);
+  }
+
+  .theme-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(184,134,11,0.4));
+  }
+
+  .theme-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .theme-tensions {
+    font-size: 0.85rem;
+    color: var(--aged);
+    margin-bottom: 1.2rem;
+    line-height: 1.7;
+  }
+
+  .theme-insights {
+    border-top: 1px solid rgba(184,134,11,0.15);
+    padding-top: 1rem;
+    list-style: none;
+  }
+
+  .theme-insights li {
+    font-size: 0.88rem;
+    color: var(--parchment-dark);
+    padding: 0.4rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .theme-insights li::before {
+    content: '◆';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.5rem;
+    top: 0.65rem;
+  }
+
+  /* ── DO / DON'T TABLE ── */
+  .dd-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .dd-col { border-radius: 4px; overflow: hidden; }
+
+  .dd-head {
+    padding: 0.8rem 1.2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .dd-wrong .dd-head { background: rgba(107,26,26,0.4); color: #e07070; }
+  .dd-right .dd-head { background: rgba(26,58,42,0.4); color: #70c090; }
+
+  .dd-item {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--parchment-dark);
+    border-bottom: 1px solid rgba(244,237,224,0.05);
+    line-height: 1.5;
+  }
+  .dd-item:last-child { border-bottom: none; }
+
+  /* ── MODEL RESPONSE ── */
+  .model-response {
+    background: linear-gradient(180deg, rgba(26,10,0,0.8) 0%, rgba(10,13,26,0.9) 100%);
+    border: 1px solid rgba(184,134,11,0.3);
+    border-radius: 4px;
+    padding: 3rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .model-response::before {
+    content: '"';
+    position: absolute; top: -0.5rem; left: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    color: rgba(184,134,11,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .mr-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .mr-tag::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: rgba(184,134,11,0.3);
+  }
+
+  .mr-topic {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+
+  .mr-body {
+    font-size: 0.95rem;
+    color: var(--parchment-dark);
+    line-height: 1.9;
+  }
+
+  .mr-body em { color: var(--gold-pale); font-style: italic; }
+  .mr-body strong { color: var(--parchment); font-weight: 600; }
+
+  /* ── QUICK REF CHIPS ── */
+  .chip-cloud {
+    display: flex; flex-wrap: wrap; gap: 0.7rem;
+    margin: 1.5rem 0;
+  }
+
+  .chip {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--parchment-dark);
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(184,134,11,0.3);
+    border-radius: 2px;
+    background: rgba(184,134,11,0.04);
+    transition: all 0.2s;
+  }
+
+  .chip:hover {
+    background: rgba(184,134,11,0.12);
+    color: var(--gold-light);
+    border-color: rgba(184,134,11,0.6);
+  }
+
+  /* ── SOUND DEVICE GRID ── */
+  .sound-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem; margin: 1.5rem 0;
+  }
+
+  .sound-card {
+    background: rgba(184,134,11,0.04);
+    border: 1px solid rgba(184,134,11,0.15);
+    border-radius: 3px;
+    padding: 1.2rem;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .sound-card:hover {
+    transform: scale(1.02);
+    border-color: rgba(184,134,11,0.4);
+  }
+
+  .sc-type {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .sc-sounds { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+
+  .sc-soft, .sc-hard {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.1rem 0.6rem;
+    border-radius: 2px;
+  }
+  .sc-soft { color: #90c4d0; background: rgba(144,196,208,0.1); }
+  .sc-hard { color: #e07070; background: rgba(224,112,112,0.1); }
+
+  .sc-effect { font-size: 0.85rem; color: var(--aged); font-style: italic; }
+
+  /* ── IRONY SECTION ── */
+  .irony-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; margin: 2rem 0;
+  }
+
+  .irony-card {
+    border-radius: 4px;
+    padding: 1.8rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .irony-card:hover { transform: translateY(-4px); }
+
+  .ic-verbal {
+    background: linear-gradient(135deg, rgba(107,26,26,0.25), rgba(107,26,26,0.05));
+    border: 1px solid rgba(107,26,26,0.5);
+  }
+  .ic-situational {
+    background: linear-gradient(135deg, rgba(26,58,42,0.25), rgba(26,58,42,0.05));
+    border: 1px solid rgba(26,58,42,0.5);
+  }
+  .ic-dramatic {
+    background: linear-gradient(135deg, rgba(26,26,80,0.25), rgba(26,26,80,0.05));
+    border: 1px solid rgba(80,80,180,0.4);
+  }
+
+  .ic-type { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+  .ic-verbal .ic-type { color: #e07070; }
+  .ic-situational .ic-type { color: #70c090; }
+  .ic-dramatic .ic-type { color: #7090e0; }
+
+  .ic-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--parchment); margin-bottom: 0.8rem;
+  }
+
+  .ic-def { font-size: 0.9rem; color: var(--parchment-dark); margin-bottom: 0.8rem; line-height: 1.6; }
+  .ic-example { font-size: 0.85rem; color: var(--aged); font-style: italic; }
+
+  /* ── CLOSING BANNER ── */
+  .closing {
+    text-align: center;
+    padding: 5rem 2rem;
+    border-top: 1px solid rgba(184,134,11,0.2);
+    position: relative;
+  }
+
+  .closing-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.4;
+    text-shadow: 0 0 60px rgba(184,134,11,0.3);
+    margin-bottom: 1rem;
+  }
+
+  .closing-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--aged);
+    text-transform: uppercase;
+  }
+
+  /* ── NAV BAR ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(8,11,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(184,134,11,0.1);
+    transform: translateY(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .nav.visible { transform: translateY(0); }
+
+  .nav-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--aged);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .badge-gold { color: var(--gold); border-color: rgba(184,134,11,0.5); }
+  .badge-crimson { color: #e07070; border-color: rgba(107,26,26,0.7); }
+  .badge-green { color: #70c090; border-color: rgba(26,58,42,0.7); }
+
+  /* ── BLOCKQUOTE ── */
+  blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: rgba(184,134,11,0.04);
+    font-style: italic;
+    color: var(--parchment-dark);
+    font-size: 1rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .dd-grid { grid-template-columns: 1fr; }
+    .timeline-grid { grid-template-columns: 60px 1fr; }
+    .timeline-grid .tg-cell:nth-child(3n), .timeline-grid .tg-head:nth-child(3) { display: none; }
+    .nav-links { display: none; }
+    .nav { padding: 1rem 1.5rem; }
+    .wrapper { padding: 0 1rem 4rem; }
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress {
+    position: fixed; top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-light));
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(184,134,11,0.6);
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+  }
+
+  p {
+    color: var(--parchment-dark);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+
+  strong { color: var(--parchment); }
+
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.5rem;
+    opacity: 0.4;
+    margin: 4rem 0;
+    letter-spacing: 1rem;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(184,134,11,0.08), rgba(184,134,11,0.03));
+    border: 1px solid rgba(184,134,11,0.35);
+    border-radius: 3px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+
+  .highlight-box .label {
+    position: absolute; top: -0.6rem; left: 1.5rem;
+    background: var(--midnight);
+    padding: 0 0.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* stagger children in technique-grid */
+  .technique-grid .technique-card { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .chapter.visible .technique-grid .technique-card { opacity: 1; transform: none; }
+  .chapter.visible .technique-grid .technique-card:nth-child(1) { transition-delay: 0.05s; }
+  .chapter.visible .technique-grid .technique-card:nth-child(2) { transition-delay: 0.12s; }
+  .chapter.visible .technique-grid .technique-card:nth-child(3) { transition-delay: 0.19s; }
+  .chapter.visible .technique-grid .technique-card:nth-child(4) { transition-delay: 0.26s; }
+  .chapter.visible .technique-grid .technique-card:nth-child(5) { transition-delay: 0.33s; }
+  .chapter.visible .technique-grid .technique-card:nth-child(6) { transition-delay: 0.40s; }
+
+  .theme-grid .theme-card { opacity: 0; transform: scale(0.96); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .chapter.visible .theme-grid .theme-card { opacity: 1; transform: scale(1); }
+  .chapter.visible .theme-grid .theme-card:nth-child(1) { transition-delay: 0.05s; }
+  .chapter.visible .theme-grid .theme-card:nth-child(2) { transition-delay: 0.15s; }
+  .chapter.visible .theme-grid .theme-card:nth-child(3) { transition-delay: 0.25s; }
+  .chapter.visible .theme-grid .theme-card:nth-child(4) { transition-delay: 0.35s; }
+  .chapter.visible .theme-grid .theme-card:nth-child(5) { transition-delay: 0.45s; }
+  .chapter.visible .theme-grid .theme-card:nth-child(6) { transition-delay: 0.55s; }
+
+  /* ink drip reveal on model response */
+  .ink-reveal {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .chapter.visible .ink-reveal {
+    clip-path: inset(0% 0 0 0);
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <span class="nav-brand">&#9770; Dawud's Poetry Guide</span>
+  <ul class="nav-links">
+    <li><a href="#exam">Exam Format</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#techniques">Techniques</a></li>
+    <li><a href="#irony">Irony</a></li>
+    <li><a href="#themes">Themes</a></li>
+    <li><a href="#model">Model Answer</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <span class="hero-quill">✒</span>
+  <p class="hero-institution">Raffles Institution · Year 2 English Literature</p>
+  <h1 class="hero-title">Unseen <em>Poetry</em><br>Complete Study Guide</h1>
+  <p class="hero-subtitle">Literary Techniques · Analysis Frameworks · Six Themes · Model Responses</p>
+  <div class="hero-divider"></div>
+  <p class="hero-byline">Crafted by Dawud Hassen &amp; Claude Sonnet · The Dawud Way</p>
+  <div class="scroll-hint">
+    <span>Scroll to begin</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- WRAPPER -->
+<main class="wrapper">
+
+  <!-- SECTION 1: EXAM FORMAT -->
+  <section class="chapter" id="exam">
+    <div class="chapter-header">
+      <span class="chapter-num">Section I</span>
+      <h2 class="chapter-title"><span>Exam Format</span> &amp; Time Strategy</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Task at a Glance</div>
+      <p>You will receive an <strong>unseen poem</strong> you have never seen before. You must write <strong>two analytical paragraphs</strong> in <strong>45 minutes</strong>.</p>
+      <p>Paragraph 1 = first half of poem. Paragraph 2 = second half of poem. Each paragraph needs a topic sentence + <strong>4 units of analysis</strong> + (P2 only) a thematic insight.</p>
+    </div>
+
+    <h3 class="section-eyebrow">Your 45-Minute Battle Plan</h3>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="timeline-grid">
+        <div class="tg-head">Time</div>
+        <div class="tg-head">Step</div>
+        <div class="tg-head">What To Do</div>
+        <div class="tg-cell tg-time">Min 1</div>
+        <div class="tg-cell"><strong>Subject Matter</strong></div>
+        <div class="tg-cell">Who is the speaker? What is happening? Where/when? Identify the subject at a glance.</div>
+        <div class="tg-cell tg-time">Min 2</div>
+        <div class="tg-cell"><strong>Divide the Poem</strong></div>
+        <div class="tg-cell">Split into two halves — find the turning point, shift in tone, or volta.</div>
+        <div class="tg-cell tg-time">Min 3</div>
+        <div class="tg-cell"><strong>Identify Progression</strong></div>
+        <div class="tg-cell">What changes? Use connectors: contrast / development / parallel.</div>
+        <div class="tg-cell tg-time">Min 4–5</div>
+        <div class="tg-cell"><strong>Thematic Statement</strong></div>
+        <div class="tg-cell">Draft your thematic insight now — what is the poem's big claim about the human condition?</div>
+        <div class="tg-cell tg-time">Min 6–10</div>
+        <div class="tg-cell"><strong>Annotate</strong></div>
+        <div class="tg-cell">Mark at least 4 quotes per half. Label technique. Note the effect.</div>
+        <div class="tg-cell tg-time">Min 11–25</div>
+        <div class="tg-cell"><strong>Write Paragraph 1</strong></div>
+        <div class="tg-cell">Topic sentence + 4 units of analysis (Quote → Technique → Unpack → Connect).</div>
+        <div class="tg-cell tg-time">Min 26–40</div>
+        <div class="tg-cell"><strong>Write Paragraph 2</strong></div>
+        <div class="tg-cell">Same structure. End with your thematic insight.</div>
+        <div class="tg-cell tg-time">Min 41–45</div>
+        <div class="tg-cell"><strong>Review</strong></div>
+        <div class="tg-cell">Check topic sentences are distinct. Check thematic insight is at the end. Fix errors.</div>
+      </div>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2.5rem;">The Three Connectors — Signalling Progression</h3>
+    <div class="technique-grid">
+      <div class="technique-card">
+        <div class="tc-name">Development</div>
+        <div class="tc-def">Ideas build upon each other</div>
+        <div class="tc-tip"><em>P1:</em> "At the start of the poem…"<br><em>P2:</em> "By the end of the poem, we notice…"</div>
+      </div>
+      <div class="technique-card">
+        <div class="tc-name">Contrast</div>
+        <div class="tc-def">Ideas shift or oppose each other</div>
+        <div class="tc-tip"><em>P1:</em> "In the beginning…"<br><em>P2:</em> "In contrast, by the end of the poem…"</div>
+      </div>
+      <div class="technique-card">
+        <div class="tc-name">Parallel</div>
+        <div class="tc-def">Ideas echo across both halves</div>
+        <div class="tc-tip"><em>P1:</em> "At first, the poem…"<br><em>P2:</em> "Similarly, in the second half…"</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <!-- SECTION 2: WRITING -->
+  <section class="chapter" id="writing">
+    <div class="chapter-header">
+      <span class="chapter-num">Section II</span>
+      <h2 class="chapter-title">How to Write a <span>Literary Response</span></h2>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The PEAL Framework — Your Core Unit of Analysis</div>
+      <div class="framework">
+        <div class="fw-step">
+          <div class="fw-dot">P</div>
+          <div class="fw-content">
+            <div class="fw-label">Point</div>
+            <div class="fw-desc">Your topic sentence for the paragraph. State precisely what the poet does.</div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-dot">E</div>
+          <div class="fw-content">
+            <div class="fw-label">Evidence</div>
+            <div class="fw-desc">Quote specific words/phrases only. No chunks. Never start a sentence with a quote.</div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-dot">A</div>
+          <div class="fw-content">
+            <div class="fw-label">Analysis</div>
+            <div class="fw-desc">1. Identify the technique. 2. Explain how it contributes to the meaning/effect of the quote.</div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-dot">L</div>
+          <div class="fw-content">
+            <div class="fw-label">Link</div>
+            <div class="fw-desc">Connect to meaning / thematic insight. Use: <em>In addition, Furthermore, Moreover…</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2.5rem;">Critical Rules — What NOT to Do</h3>
+    <div class="dd-grid">
+      <div class="dd-col dd-wrong">
+        <div class="dd-head">✗ Wrong</div>
+        <div class="dd-item">Quote in chunks (long quotes)</div>
+        <div class="dd-item">Start a sentence with a quote</div>
+        <div class="dd-item">Use the poem's own words to explain the poem</div>
+        <div class="dd-item">Jump all over the poem</div>
+        <div class="dd-item">Write in past tense</div>
+        <div class="dd-item">Two paragraphs with the same point</div>
+      </div>
+      <div class="dd-col dd-right">
+        <div class="dd-head">✓ Correct</div>
+        <div class="dd-item">Quote specific words &amp; phrases only</div>
+        <div class="dd-item">"The writer uses '…' to show…" (embed it)</div>
+        <div class="dd-item">Use discipline-specific verbs (see below)</div>
+        <div class="dd-item">Analyse in the ORDER of the lines</div>
+        <div class="dd-item">Always write in PRESENT tense</div>
+        <div class="dd-item">Each paragraph must have a DISTINCT point</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:2rem;">
+      <span class="label">Discipline-Specific Verbs</span>
+      <div class="chip-cloud">
+        <span class="chip">portrays</span><span class="chip">reveals</span><span class="chip">suggests</span>
+        <span class="chip">conveys</span><span class="chip">connotes</span><span class="chip">depicts</span>
+        <span class="chip">presents</span><span class="chip">evokes a sense of</span><span class="chip">reinforces</span>
+        <span class="chip">emphasises</span><span class="chip">underlines</span><span class="chip">highlights</span>
+        <span class="chip">illustrates</span><span class="chip">captures</span><span class="chip">implies</span>
+        <span class="chip">signifies</span>
+      </div>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2.5rem;">Connector Words</h3>
+    <div class="dd-grid">
+      <div class="dd-col">
+        <div class="dd-head" style="background:rgba(184,134,11,0.1); color:var(--gold);">Between Units of Analysis</div>
+        <div class="dd-item">In addition,</div>
+        <div class="dd-item">Furthermore,</div>
+        <div class="dd-item">Moreover,</div>
+        <div class="dd-item">Additionally,</div>
+        <div class="dd-item">By contrast, / In contrast,</div>
+        <div class="dd-item">What is more,</div>
+      </div>
+      <div class="dd-col">
+        <div class="dd-head" style="background:rgba(184,134,11,0.1); color:var(--gold);">Linking Within Analysis</div>
+        <div class="dd-item">This suggests…</div>
+        <div class="dd-item">This implies…</div>
+        <div class="dd-item">This reveals…</div>
+        <div class="dd-item">This conveys…</div>
+        <div class="dd-item">This reinforces…</div>
+        <div class="dd-item">This emphasises…</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <!-- SECTION 3: TECHNIQUES -->
+  <section class="chapter" id="techniques">
+    <div class="chapter-header">
+      <span class="chapter-num">Section III</span>
+      <h2 class="chapter-title">Primary Literary <span>Techniques</span></h2>
+    </div>
+
+    <h3 class="section-eyebrow">Diction</h3>
+    <div class="card">
+      <div class="card-label">Focus on Connotative Meaning</div>
+      <p>Focus on what the word <strong>implies beyond its literal definition</strong>. Look at: (1) the quality of action OR (2) the emotional resonance the word creates.</p>
+      <blockquote>'flee' connotes speed AND fear. 'Wander' connotes aimlessness AND freedom.</blockquote>
+      <p style="color:var(--gold-light); font-style:italic;">TIP: When you spot a strong single word, ask yourself WHY the poet chose THIS word and not a synonym.</p>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2rem;">Figurative Language</h3>
+    <div class="technique-grid">
+      <div class="technique-card">
+        <div class="badge badge-gold">Simile</div>
+        <div class="tc-def">Direct comparison using 'as' or 'like'</div>
+        <div class="tc-tip">Identify the two things compared. Explain what quality the comparison highlights. What does this suggest about the subject?<br><br><em>"He runs like the wind"</em></div>
+      </div>
+      <div class="technique-card">
+        <div class="badge badge-gold">Metaphor</div>
+        <div class="tc-def">Indirect comparison — one thing IS another thing</div>
+        <div class="tc-tip">Identify the implicit equation. Explain what properties of Thing B apply to Thing A. Why is this significant?<br><br><em>"Time is a thief"</em></div>
+      </div>
+      <div class="technique-card">
+        <div class="badge badge-gold">Personification</div>
+        <div class="tc-def">Attribution of human qualities to non-human things</div>
+        <div class="tc-tip">What human quality is given? What does this imply about the relationship between the human and the non-human?<br><br><em>"The wind whispered through the trees"</em></div>
+      </div>
+      <div class="technique-card">
+        <div class="badge badge-gold">Hyperbole</div>
+        <div class="tc-def">Exaggeration for emphasis or comic effect</div>
+        <div class="tc-tip">What is being exaggerated? What does this reveal about the speaker's emotional state?<br><br><em>"I've told you a million times"</em></div>
+      </div>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2rem;">Imagery — The Five Senses</h3>
+    <div class="ink-table-wrap">
+      <table class="ink-table">
+        <thead>
+          <tr>
+            <th>Type</th><th>Sense</th><th>Effect on the Reader</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sight (Visual)</strong></td><td>What the reader sees</td><td>Creates vivid mental pictures; establishes setting, mood, or character appearance</td></tr>
+          <tr><td><strong>Sound (Auditory)</strong></td><td>What the reader hears</td><td>Creates atmosphere; can be jarring, soothing, or chaotic</td></tr>
+          <tr><td><strong>Smell (Olfactory)</strong></td><td>What the reader smells</td><td>Highly evocative; often triggers emotional or memory responses</td></tr>
+          <tr><td><strong>Touch (Tactile)</strong></td><td>What the reader feels</td><td>Creates physical empathy; can evoke pain, warmth, discomfort</td></tr>
+          <tr><td><strong>Taste (Gustatory)</strong></td><td>What the reader tastes</td><td>Often used metaphorically; connects to desire, disgust, or experience</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2rem;">Patterns</h3>
+    <div class="technique-grid">
+      <div class="technique-card">
+        <div class="badge badge-gold">Repetition</div>
+        <div class="tc-tip">Ask: what is being emphasised? What does repetition suggest about the speaker's obsession, pain, or insistence?</div>
+      </div>
+      <div class="technique-card">
+        <div class="badge badge-gold">Contrast</div>
+        <div class="tc-tip">What is being juxtaposed? What does the contrast reveal about the poem's central tension or conflict?</div>
+      </div>
+      <div class="technique-card">
+        <div class="badge badge-gold">Cumulative Listing</div>
+        <div class="tc-tip">A string of similar items that build up. What is the cumulative effect? Often adds weight or a sense of the overwhelming.</div>
+      </div>
+      <div class="technique-card">
+        <div class="badge badge-gold">Incremental Listing</div>
+        <div class="tc-tip">Items that expand in importance. Track the progression. What is the climax? What does the escalation reveal?</div>
+      </div>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2rem;">Other Primary Techniques</h3>
+    <table class="ink-table">
+      <thead>
+        <tr><th>Technique</th><th>Definition</th><th>Analysis Tip</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Superlative</strong></td><td>Strongest degree of adjective (richest, most, best)</td><td>What is elevated to the extreme? What does this suggest about the speaker's perception?</td></tr>
+        <tr><td><strong>Absolute</strong></td><td>Total/universal language (every, ever, never, none, only)</td><td>What is being absolutised? Does this suggest certainty, despair, or idealism?</td></tr>
+        <tr><td><strong>Intensifier</strong></td><td>Words that intensify (so, ever, such, very)</td><td>What quality is being intensified? Why does the poet need to amplify this?</td></tr>
+        <tr><td><strong>Article</strong></td><td>Definite 'the' vs indefinite 'a/an'</td><td>'The' = specific and known. 'A' = general, one of many. Which is used and why?</td></tr>
+        <tr><td><strong>Rhetorical Question</strong></td><td>A question not asked for an answer but for expressive force</td><td>What effect — doubt, accusation, reflection, invitation to the reader?</td></tr>
+        <tr><td><strong>Exclamatory Sentence</strong></td><td>Identified by an exclamation mark</td><td>What emotion is expressed? What does it reveal about the speaker's state of mind?</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <!-- SECTION 4: SECONDARY TECHNIQUES -->
+  <section class="chapter" id="secondary">
+    <div class="chapter-header">
+      <span class="chapter-num">Section IV</span>
+      <h2 class="chapter-title">Secondary Literary <span>Techniques</span></h2>
+    </div>
+
+    <div class="card">
+      <p style="font-style:italic; color:var(--gold-light);">Use secondary techniques to SUPPLEMENT your analysis, not lead it. Always analyse a primary technique first in each paragraph.</p>
+    </div>
+
+    <h3 class="section-eyebrow">Sound Devices — Consonants</h3>
+    <div class="sound-grid">
+      <div class="sound-card">
+        <div class="sc-type">Guttural</div>
+        <div class="sc-sounds"><span class="sc-soft">k / c</span><span class="sc-hard">g</span></div>
+        <div class="sc-effect">Hard 'g': harsh, aggressive. Soft 'k/c': crisp, precise.</div>
+      </div>
+      <div class="sound-card">
+        <div class="sc-type">Fricative</div>
+        <div class="sc-sounds"><span class="sc-soft">f</span><span class="sc-hard">v</span></div>
+        <div class="sc-effect">'f': gentle, breathy. 'v': vibrating, forceful.</div>
+      </div>
+      <div class="sound-card">
+        <div class="sc-type">Plosive</div>
+        <div class="sc-sounds"><span class="sc-soft">p</span><span class="sc-hard">b</span></div>
+        <div class="sc-effect">'p': sharp, spitting. 'b': heavy, booming.</div>
+      </div>
+      <div class="sound-card">
+        <div class="sc-type">Sibilant</div>
+        <div class="sc-sounds"><span class="sc-soft">s</span><span class="sc-hard">z</span></div>
+        <div class="sc-effect">Hissing, whispering, sinister, or soothing.</div>
+      </div>
+      <div class="sound-card">
+        <div class="sc-type">Palatal</div>
+        <div class="sc-sounds"><span class="sc-soft">t</span><span class="sc-hard">d</span></div>
+        <div class="sc-effect">'t': crisp, decisive. 'd': heavy, dull, death-like.</div>
+      </div>
+      <div class="sound-card">
+        <div class="sc-type">Aspirated</div>
+        <div class="sc-sounds"><span class="sc-soft">h</span></div>
+        <div class="sc-effect">Breathiness, urgency, life/breath symbolism.</div>
+      </div>
+      <div class="sound-card">
+        <div class="sc-type">Nasal</div>
+        <div class="sc-sounds"><span class="sc-soft">m / n</span></div>
+        <div class="sc-effect">Resonant, humming, meditative, mournful.</div>
+      </div>
+      <div class="sound-card">
+        <div class="sc-type">Liquid</div>
+        <div class="sc-sounds"><span class="sc-soft">l</span></div>
+        <div class="sc-effect">Flowing, smooth, lyrical, liquid movement.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <div class="card-label">Alliteration</div>
+      <p><strong>Definition:</strong> Repetition of consonant sounds at the beginning of words in close proximity.</p>
+      <p><strong>How to analyse:</strong> Identify WHICH consonant sound. Identify its quality (see table above). Then ask: how does the sound quality reinforce the meaning of the words?</p>
+      <blockquote>'silent, soft, slow' — the sibilant 's' creates a whispering effect, reinforcing the quietness being described.</blockquote>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2rem;">Vowel Sounds</h3>
+    <table class="ink-table">
+      <thead>
+        <tr><th>Type</th><th>Quality</th><th>Effect</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Short vowel sounds</strong></td><td>Quick, clipped (e.g. bit, cut, net)</td><td>Urgency, tension, quickness, discomfort</td></tr>
+        <tr><td><strong>Long vowel sounds</strong></td><td>Drawn out (e.g. gloom, pain, deep)</td><td>Sadness, longing, lingering, beauty</td></tr>
+        <tr><td><strong>Assonance</strong></td><td>Repetition of vowel sounds within words</td><td>Creates internal rhyme, mood, or musicality</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-eyebrow" style="margin-top:2rem;">Structure &amp; Rhythm</h3>
+    <table class="ink-table">
+      <thead>
+        <tr><th>Technique</th><th>Definition</th><th>Effect</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Enjambment</strong></td><td>Sentence flows past line end without pause</td><td>Creates momentum, breathlessness, urgency, or a sense that something cannot be contained</td></tr>
+        <tr><td><strong>Caesura</strong></td><td>A pause in the middle of a line due to punctuation</td><td>Creates hesitation, emphasis, a moment of reflection, or a fracture in thought</td></tr>
+        <tr><td><strong>End-Stopped Line</strong></td><td>A pause at the end of the line due to punctuation</td><td>Creates deliberateness, finality, or containment</td></tr>
+        <tr><td><strong>Rhythm</strong></td><td>Pattern of stressed and unstressed syllables</td><td>Regular = order, calm, control. Irregular = chaos, anxiety, fragmentation</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <div class="card-label">Tone</div>
+      <p><strong>Definition:</strong> The <em>attitude of the speaker</em> towards their subject matter. Tone is NOT the same as mood (the reader's emotional response). Tone is the SPEAKER's attitude.</p>
+      <p><strong>Common tones:</strong> melancholic, celebratory, nostalgic, bitter, wistful, defiant, tender, reverent, ironic, detached, anguished, resigned, hopeful.</p>
+      <p style="color:var(--gold-light); font-style:italic;">TIP: Identify the tone first, then find the technique that CREATES or REINFORCES that tone.</p>
+    </div>
+  </section>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <!-- SECTION 5: IRONY -->
+  <section class="chapter" id="irony">
+    <div class="chapter-header">
+      <span class="chapter-num">Section V</span>
+      <h2 class="chapter-title"><span>Irony</span> — Year 2 Technique</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Definition</div>
+      <p>Irony is the expression of meaning by using language that normally signifies the <strong>OPPOSITE</strong>, typically for humorous or emphatic effect.</p>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2rem;">Three Types of Irony</h3>
+    <div class="irony-types">
+      <div class="irony-card ic-verbal">
+        <div class="ic-type">Type 1</div>
+        <div class="ic-name">Verbal Irony</div>
+        <div class="ic-def">The meaning implied by the speaker differs sharply from what is literally expressed. Includes sarcasm.</div>
+        <div class="ic-example">"A student who fails every test is told, 'Oh, you're a real genius.'"</div>
+      </div>
+      <div class="irony-card ic-situational">
+        <div class="ic-type">Type 2</div>
+        <div class="ic-name">Situational Irony</div>
+        <div class="ic-def">Events or outcomes are contrary to what was expected — a contrast between expectation and reality.</div>
+        <div class="ic-example">"A maths teacher who cannot solve a simple maths problem."</div>
+      </div>
+      <div class="irony-card ic-dramatic">
+        <div class="ic-type">Type 3</div>
+        <div class="ic-name">Dramatic Irony</div>
+        <div class="ic-def">The audience/reader knows something that a character in the poem/play does not.</div>
+        <div class="ic-example">"Caesar speaks warmly to Brutus, unaware they are plotting his assassination."</div>
+      </div>
+    </div>
+
+    <h3 class="section-eyebrow" style="margin-top:2rem;">How to Analyse Irony — 4-Step Framework</h3>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="timeline-grid">
+        <div class="tg-head">Step</div>
+        <div class="tg-head">Action</div>
+        <div class="tg-head">What to Write</div>
+        <div class="tg-cell tg-time">a</div>
+        <div class="tg-cell"><strong>Identify the EXPECTATION</strong></div>
+        <div class="tg-cell">Contextualise what the reader/speaker/character would logically expect. Quote the evidence.</div>
+        <div class="tg-cell tg-time">b</div>
+        <div class="tg-cell"><strong>Show how it is UNDERMINED</strong></div>
+        <div class="tg-cell">Explain how the actual outcome contradicts or subverts that expectation. Quote the evidence.</div>
+        <div class="tg-cell tg-time">c</div>
+        <div class="tg-cell"><strong>Identify the EFFECT</strong></div>
+        <div class="tg-cell">State the personal response created: humorous, bittersweet, incredulous, suspenseful, tense, etc.</div>
+        <div class="tg-cell tg-time">d</div>
+        <div class="tg-cell"><strong>Link to MEANING</strong></div>
+        <div class="tg-cell">Connect to characterisation and/or thematic insight.</div>
+      </div>
+    </div>
+
+    <div class="model-response" style="margin-top:2rem;">
+      <div class="mr-tag">Worked Example — Verbal Irony</div>
+      <div class="mr-topic">Quote: The speaker calls a photo of a suffering beggar 'a good composition.'</div>
+      <div class="mr-body">
+        <p><strong>Step a (Expectation):</strong> The reader would expect the speaker, witnessing poverty and suffering, to respond with compassion or horror.</p>
+        <p><strong>Step b (Undermined):</strong> Instead, the speaker uses aesthetic, artistic language (<em>'good composition'</em>), which implies detachment and self-congratulation, undermining any expectation of empathy.</p>
+        <p><strong>Step c (Effect):</strong> This creates an unsettling, incredulous effect in the reader — we are disturbed by the speaker's coldness.</p>
+        <p><strong>Step d (Meaning):</strong> This connects to the theme of Society and the Other — Ghose suggests that even well-intentioned observers can reduce human suffering to an aesthetic object, perpetuating the very indifference they witness.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <!-- SECTION 6: THEMES -->
+  <section class="chapter" id="themes">
+    <div class="chapter-header">
+      <span class="chapter-num">Section VI</span>
+      <h2 class="chapter-title">The Six <span>Themes</span></h2>
+    </div>
+
+    <div class="card">
+      <p>You will not know the theme in advance. But you CAN prepare thematic insights for all 6. When you read the poem, identify the theme first, then adapt the relevant insight.</p>
+    </div>
+
+    <div class="theme-grid">
+      <div class="theme-card">
+        <span class="theme-icon">🕊</span>
+        <div class="theme-name">Theme 1 — Parent-Child Relationship</div>
+        <div class="theme-tensions">Protection vs. letting go · Love through action vs. word · Growing independence · Sacrifice, loss, pride, grief · The parent's fear of time passing</div>
+        <ul class="theme-insights">
+          <li>"True parental love lies not in possession, but in the willingness to let go."</li>
+          <li>"In allowing the child independence, the parent understands love is in the letting go."</li>
+          <li>"The deepest expressions of love are often those left unspoken."</li>
+        </ul>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">🌿</span>
+        <div class="theme-name">Theme 2 — Man vs. Nature</div>
+        <div class="theme-tensions">Human arrogance vs. nature's power · Conflict vs. harmony · Nature as destroyer / healer / teacher · Humanity's smallness against natural forces</div>
+        <ul class="theme-insights">
+          <li>"While it may seem man and nature are in conflict, they are actually interdependent."</li>
+          <li>"Humanity's attempt to dominate nature is ultimately futile in the face of its power."</li>
+          <li>"Nature's indifference to human suffering is a humbling reminder of mankind's insignificance."</li>
+        </ul>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">⚖</span>
+        <div class="theme-name">Theme 3 — Individual vs. Society</div>
+        <div class="theme-tensions">Conformity vs. individuality · Pressure to fit in vs. desire to stand out · Social expectations vs. personal identity · The cost of rebellion or silence</div>
+        <ul class="theme-insights">
+          <li>"To be truly oneself, one must be willing to face the rejection of the collective."</li>
+          <li>"Society's demand for conformity is ultimately a form of violence against the individual spirit."</li>
+          <li>"Silence in the face of injustice is itself a form of complicity."</li>
+        </ul>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">👁</span>
+        <div class="theme-name">Theme 4 — Society and the Other</div>
+        <div class="theme-tensions">Indifference vs. empathy · The 'Other' as invisible / marginalised · The observer's guilt or complicity · Dehumanisation, prejudice, social exclusion</div>
+        <ul class="theme-insights">
+          <li>"Society's indifference to the marginalised is not merely passive, but a form of active violence."</li>
+          <li>"To witness suffering without acting is to become complicit in it."</li>
+          <li>"Even art can reduce human suffering to mere spectacle."</li>
+        </ul>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">🎭</span>
+        <div class="theme-name">Theme 5 — Appearance vs. Reality</div>
+        <div class="theme-tensions">Surface beauty vs. underlying truth · Deceptive appearances · Judgement based on looks alone · The gap between what is shown and what is felt</div>
+        <ul class="theme-insights">
+          <li>"We should not judge a person simply based on how he is presented."</li>
+          <li>"What appears beautiful on the surface often conceals a deeper, more troubling truth."</li>
+          <li>"Human beings are habitually deceived by surface appearances, at great cost."</li>
+        </ul>
+      </div>
+      <div class="theme-card">
+        <span class="theme-icon">⚔</span>
+        <div class="theme-name">Theme 6 — War</div>
+        <div class="theme-tensions">Glory vs. horror of war · Duty / patriotism vs. personal survival · The psychological cost of violence · Loss of innocence, humanity, identity</div>
+        <ul class="theme-insights">
+          <li>"War does not merely destroy bodies, but strips soldiers of their very humanity."</li>
+          <li>"The true cost of war is not measured in lives lost, but in the permanent scarring of the human spirit."</li>
+          <li>"The glorification of war is a lie that conceals its devastating reality."</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <!-- SECTION 7: MODEL RESPONSE -->
+  <section class="chapter" id="model">
+    <div class="chapter-header">
+      <span class="chapter-num">Section VII</span>
+      <h2 class="chapter-title">Full <span>Model Response</span></h2>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Planning — Done in 5 Minutes</div>
+      <p><strong>Poem:</strong> 'Decomposition' by Zulfikar Ghose</p>
+      <p><strong>Question:</strong> How does the poet vividly portray the beggar in the poem?</p>
+      <p><strong>Subject:</strong> A speaker/photographer recalls a photo he took of a sleeping beggar in Bombay, India.</p>
+      <p><strong>Division:</strong> Lines 1–12 (vivid physical description) | Lines 13–20 (the speaker's guilt about aestheticising suffering)</p>
+      <p><strong>Progression:</strong> CONTRAST — moves from detached observation to ashamed self-reflection</p>
+      <p><strong>Thematic Insight:</strong> The poem reveals that even art, which claims to bear witness, can reduce human suffering to mere spectacle, implicating the observer as complicit in the indifference they condemn.</p>
+    </div>
+
+    <div class="model-response ink-reveal">
+      <div class="mr-tag">Paragraph 1 — First Half: Lines 1–12</div>
+      <div class="mr-topic">In the beginning of the poem, Ghose vividly portrays the beggar as a figure who has been utterly dehumanised by poverty and reduced to the level of inanimate matter.</div>
+      <div class="mr-body">
+        <p>The simile <em>'his shadow thrown aside like a blanket'</em> presents the beggar's very shadow as something discarded and useless, suggesting that even his presence in the world has been cast off by society. This immediately establishes the beggar as someone who occupies no meaningful space in the world around him.</p>
+        <p>Furthermore, the metaphor <em>'his arms and legs could be cracks in the stone'</em> transforms the beggar's body into part of the physical pavement itself, implying that he has become so thoroughly integrated into a landscape of neglect that he is virtually indistinguishable from the ground he lies upon. Ghose thereby conveys the extent to which poverty has stripped the beggar of his distinctly human form.</p>
+        <p>In addition, the cumulative listing of <em>'routes for the ants' journeys, the flies' descents'</em> presents the beggar's body as a terrain for insects, further reinforcing his dehumanisation: he has become part of the natural landscape rather than the human one, utterly abandoned by society.</p>
+        <p>Moreover, the metaphor <em>'he lies veined into stone, a fossil man'</em> uses the absolute image of fossilisation to suggest that the beggar's poverty is not a temporary condition but a permanent state, one that society has allowed to calcify. The hard plosive sounds in <em>'fossil'</em> and <em>'stone'</em> reinforce a sense of cold, unyielding indifference, mirroring the society that passes him by without acknowledgement.</p>
+      </div>
+    </div>
+
+    <div class="model-response ink-reveal" style="margin-top:1.5rem;">
+      <div class="mr-tag">Paragraph 2 — Second Half: Lines 13–20</div>
+      <div class="mr-topic">In contrast, by the end of the poem, Ghose shifts focus from the beggar to the speaker himself, using the speaker's growing guilt to reveal that even the act of artistic observation can be a form of exploitation.</div>
+      <div class="mr-body">
+        <p>The verbal irony in <em>'I thought it then a good composition'</em> creates an unsettling effect: by using the cold, aesthetic language of photography rather than the language of empathy, the speaker unwittingly reveals how he has reduced the beggar's suffering to an artistic object. The reader is struck by the gulf between what the image shows (a man in destitution) and how the speaker responds (as a satisfied artist), creating a sense of incredulity and moral unease.</p>
+        <p>Furthermore, the diction of <em>'glibly called it'</em> connotes thoughtlessness and superficiality — the adverb <em>'glibly'</em> suggests the speaker gave the photo a title without genuine reflection, reinforcing his earlier detachment and complicity.</p>
+        <p>In addition, the personification in <em>'his head in the posture of one weeping'</em> is significant: only now, in the final stanza, does Ghose use imagery that acknowledges the beggar's inner emotional life. The word <em>'posture'</em> suggests that grief is a position the beggar permanently inhabits — not a temporary feeling but his entire condition of existence.</p>
+        <p>Moreover, the abstract noun <em>'presumption'</em> in <em>'my presumption at attempting to compose / art of his hunger and solitude'</em> is deeply self-critical. The caesura before <em>'art'</em> creates a pause that forces the reader to sit with the weight of that word — art, which is supposed to illuminate human experience, is here exposed as a potential act of theft.</p>
+        <p><strong>Ultimately, the poem reveals that even art, which claims to bear witness, can reduce human suffering to mere spectacle, implicating the observer as complicit in the very indifference they condemn.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <!-- SECTION 8: QUICK REFERENCE -->
+  <section class="chapter" id="quickref">
+    <div class="chapter-header">
+      <span class="chapter-num">Section VIII</span>
+      <h2 class="chapter-title">Quick-Reference <span>Revision Tables</span></h2>
+    </div>
+
+    <h3 class="section-eyebrow">Master Technique Identification</h3>
+    <table class="ink-table">
+      <thead>
+        <tr><th>Technique</th><th>How to Spot It</th><th>Your Analysis Should Ask…</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Simile</strong></td><td>Contains 'like' or 'as'</td><td>What two things? What quality highlighted? What does this suggest?</td></tr>
+        <tr><td><strong>Metaphor</strong></td><td>X IS Y (no like/as)</td><td>What properties of Y apply to X? What does this imply?</td></tr>
+        <tr><td><strong>Personification</strong></td><td>Non-human thing given human trait</td><td>What human quality? What does this reveal?</td></tr>
+        <tr><td><strong>Hyperbole</strong></td><td>Obvious exaggeration</td><td>What is exaggerated? What emotion does this reveal?</td></tr>
+        <tr><td><strong>Diction</strong></td><td>Single powerful word</td><td>What connotations? Quality of action OR emotional resonance?</td></tr>
+        <tr><td><strong>Repetition</strong></td><td>Word/phrase repeated close together</td><td>What is emphasised? Obsession, insistence, pain?</td></tr>
+        <tr><td><strong>Contrast</strong></td><td>Opposite words/ideas side by side</td><td>What is the tension? What does the contrast reveal?</td></tr>
+        <tr><td><strong>Alliteration</strong></td><td>Same consonant at start of words</td><td>Which sound? What quality? How does sound reinforce meaning?</td></tr>
+        <tr><td><strong>Assonance</strong></td><td>Repeated vowel sounds within words</td><td>Long or short vowels? What mood is created?</td></tr>
+        <tr><td><strong>Enjambment</strong></td><td>Sentence flows past line end</td><td>What momentum or urgency does this create?</td></tr>
+        <tr><td><strong>Caesura</strong></td><td>Pause in middle of line (punctuation)</td><td>What does the pause emphasise or fracture?</td></tr>
+        <tr><td><strong>Verbal Irony</strong></td><td>Speaker says opposite of what is meant</td><td>Expectation vs. reality. Effect on reader. Link to theme.</td></tr>
+        <tr><td><strong>Cumulative Listing</strong></td><td>String of similar items building up</td><td>What is overwhelming the reader? Why?</td></tr>
+        <tr><td><strong>Visual Imagery</strong></td><td>Vivid description of what you can see</td><td>What mental picture? What does it reveal?</td></tr>
+        <tr><td><strong>Tone</strong></td><td>Speaker's overall attitude</td><td>What attitude? Which words create that tone?</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box" style="margin-top:2.5rem; text-align:center;">
+      <span class="label">The Meaning of the Poem — Three Levels</span>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.5rem; margin-top:1rem;">
+        <div>
+          <div style="font-family:'Playfair Display',serif; color:var(--gold-light); font-size:1.1rem; margin-bottom:0.5rem;">Literal</div>
+          <div style="font-size:0.85rem; color:var(--aged);">What is literally happening? Who, what, where, when?<br><em>Use in planning only. Not in your response.</em></div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif; color:var(--gold-light); font-size:1.1rem; margin-bottom:0.5rem;">Pattern</div>
+          <div style="font-size:0.85rem; color:var(--aged);">How are ideas structured? What is the progression?<br><em>Use for topic sentences and connectors.</em></div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif; color:var(--gold-light); font-size:1.1rem; margin-bottom:0.5rem;">Literary (Thematic)</div>
+          <div style="font-size:0.85rem; color:var(--aged);">What profound claim about the human condition?<br><em>Use as your thematic insight at the end of P2.</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing chapter">
+    <div class="closing-quote">"Plan first. Quote precisely.<br>Analyse deeply. Connect to meaning. Win."</div>
+    <div class="closing-sub">You have every tool you need · The Dawud Way</div>
+    <div style="margin-top:2.5rem; opacity:0.3; color:var(--gold); font-size:2rem;">✒</div>
+  </div>
+
+</main>
+
+<script>
+// ── PROGRESS BAR ──
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const maxScroll = document.body.scrollHeight - window.innerHeight;
+  progress.style.width = (scrolled / maxScroll * 100) + '%';
+});
+
+// ── NAVBAR ──
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) navbar.classList.add('visible');
+  else navbar.classList.remove('visible');
+  lastScroll = window.scrollY;
+});
+
+// ── INTERSECTION OBSERVER for chapters ──
+const chapters = document.querySelectorAll('.chapter');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+chapters.forEach(c => observer.observe(c));
+
+// ── FLOATING PARTICLES ──
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const CHARS = '✦◆◇✧∗·•';
+const particles = [];
+
+for (let i = 0; i < 55; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    char: CHARS[Math.floor(Math.random() * CHARS.length)],
+    size: Math.random() * 10 + 5,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: (Math.random() - 0.5) * 0.25,
+    alpha: Math.random() * 0.4 + 0.05,
+    hue: Math.random() < 0.7 ? '#b8860b' : '#f4ede0',
+    pulse: Math.random() * Math.PI * 2,
+    pulseSpeed: Math.random() * 0.012 + 0.005
+  });
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.pulse += p.pulseSpeed;
+    const alpha = p.alpha + Math.sin(p.pulse) * 0.15;
+    if (p.x < -20) p.x = canvas.width + 20;
+    if (p.x > canvas.width + 20) p.x = -20;
+    if (p.y < -20) p.y = canvas.height + 20;
+    if (p.y > canvas.height + 20) p.y = -20;
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = p.hue;
+    ctx.font = `${p.size}px serif`;
+    ctx.fillText(p.char, p.x, p.y);
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ── CURSOR SPARKLE ──
+const sparkles = [];
+document.addEventListener('mousemove', (e) => {
+  if (Math.random() > 0.85) {
+    const el = document.createElement('div');
+    el.style.cssText = `
+      position:fixed; left:${e.clientX}px; top:${e.clientY}px;
+      width:4px; height:4px; border-radius:50%;
+      background:var(--gold); pointer-events:none; z-index:9999;
+      animation: sparkle 0.7s ease forwards;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 700);
+  }
+});
+
+const sparkleStyle = document.createElement('style');
+sparkleStyle.textContent = `
+  @keyframes sparkle {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(${Math.random()*30-15}px, ${-30-Math.random()*20}px) scale(0); opacity: 0; }
+  }
+`;
+document.head.appendChild(sparkleStyle);
+</script>
+</body>
+</html>
